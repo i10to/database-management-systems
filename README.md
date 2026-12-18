@@ -45,14 +45,14 @@ The collection has a JSON schema validator that requires customer_id, category, 
 
    Six query types are used. Each has a weight for how often it occurs in the primary workload, and a second weight for an alternative workload used in the sensitivity check.
 
-|   #   | query                        | Primary weight          | Alternative weight  |
-| ----- | ------------- |:-------------:| -----:|
-|  q1   | Orders of one customer (customer_id = x)       | int           | Sequential order number |
-|  q2   | Orders in one category  | int           |   0 to 4999 |
-|  q3   | One category within a 30-day date range      | string        |    Electronics, Fashion, Home, Sports, Books |
-|  q4   | Region + order status       | string        | Selangor, Johor, Penang |
-|  q5   | Order total within a 5,000-cent band  | string        |   Delivered, Pending, Cancelled |
-|  q6   |100 most recent orders (sort by order_date descending, limit 100)    | date          |    	A day in 2026 |
+|   #   | query                                                               | Primary weight| Alternative weight  |
+| ----- | --------------------------------------------------------------------|:-------  ----:| -------------------:|
+|  q1   | Orders of one customer (customer_id = x)                            | 0.30          | 0.10 |
+|  q2   | Orders in one category                                              | 0.25          | 0.10 |
+|  q3   | One category within a 30-day date range                             | 0.20          | 0.10 |
+|  q4   | Region + order status                                               | 0.10          | 0.25 |
+|  q5   | Order total within a 5,000-cent band                                | 0.10          | 0.25 |
+|  q6   |100 most recent orders (sort by order_date descending, limit 100)    | 0.05          | 0.25 |
   
    
 Query latency, throughput, insert time per document, index size and how these change as the data grows.
