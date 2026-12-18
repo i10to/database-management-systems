@@ -1,27 +1,86 @@
-# SEG2102 MongoDB indexing experiment
+# MongoDB Workload-Aware Indexing Benchmark
 
-A Group project dedicating to research and test whether a smarter indexing strategy can give MongoDB faster query processing time. It also checks that the strategy doesn't waste storage or slow down inserts.
+This script compares four MongoDB indexing configurations on query latency, throughput, insert cost and index storage, using synthetic e-commerce order data.
 
-Main Problem:
-Indexes speed up searches, but every index takes up storage and slows down inserts, due to it has to be updated each time. Too few indexes means slow queries, and too many means wasted resources. So the real question is how to pick the right ones for a given workload
+## Requirements
 
-Code Explanation:
-benchmark.py generates fake e-commerce orders with fields like customer, category, date, region, status and price. It loads them into a local MongoDB and runs 6 typical queries, weighted by how often each one would happen. It always repeat this under 4 index setups:
+- MongoDB Community Server running locally (default address `mongodb://localhost:27017`)
+- Python 3.10 or later
+- Python packages listed in `requirements.txt`: `pymongo`, `pandas`, `matplotlib`
 
-- No extra indexes (this is the baseline, which scans everything)
-- One index per queried field
-- Compound indexes that cover two fields together
-- The proposed method, which is a greedy algorithm adds whichever index cuts the weighted query time the most. it will stop as soon as it reaches 3 indexes, when the gain drops below 2%, or when an index costs too much storage or insert time.
+## Installation
 
-What gets measured:
-Query latency, throughput, insert time per document, index size and how these change as the data grows.
+1. Clone the repository and move into the folder:
 
-Tools used:
-MongoDB community server to build the local server, and Python, the results will be an output in CSV files and graphs
+```bash
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
+```
 
+2. Install the Python packages:
 
-(the text below is the one generated from Alyssa's chatgpt, see what to do with that later)
+```bash
+python -m pip install -r requirements.txt
+```
 
-Use the smoke run first. The full run may take a long time because broad queries retrieve all matching documents. Reduce the maximum size if necessary and document it. Set MONGO_URI in your environment for an authenticated local instance. Never commit credentials. The script creates a uniquely named test database and retains it for inspection. It repeatedly drops only the orders collection in that new database. Remove that test database manually when no longer needed.
+3. Start the MongoDB server. The script checks the connection first and stops with an error if MongoDB cannot be reached within 5 seconds.
 
-Outputs: raw.csv, summary.csv, execution_stats.csv, selection.json, environment.json, six PNG charts. Record CPU/RAM manually. The weighted QPS is estimated sequential throughput (inverse weighted mean latency), not concurrent server capacity. P95 is unweighted across equally sampled query types. Alternative workload is a reweighting of the same test samples, not a new concurrent workload. Count checks do not establish full document equality. Inspect representative returned IDs and query plans separately. Repeat the entire experiment on the same machine, rotate configuration order in a follow-up run, and report variability. The proposed configuration is tuned separately at each size. No claim of global optimality is made. The index storage budget and write tolerance are illustrative design choices. Code syntax checked, not executed against MongoDB in the authoring environment.
+If your MongoDB instance needs a username and password, set the `MONGO_URI` environment variable instead of editing the code:
+
+```bash
+# Windows PowerShell
+$env:MONGO_URI="mongodb://user:password@localhost:27017"
+# macOS / Linux
+export MONGO_URI="mongodb://user:password@localhost:27017"
+```
+
+## How to run
+
+Run the full experiment with the following command:
+
+```bash
+python benchmark.py --sizes 10000 50000 100000 500000 --repeats 30 --out results
+```
+
+| Option | Meaning |
+|---|---|
+| `--sizes` | Collection sizes (number of documents) to test |
+| `--repeats` | Number of times each query type is timed per configuration |
+| `--out` | Folder where the outputs are saved (created if it does not exist) |
+
+The full run takes around 25 minutes. Other applications should be closed while it runs, because background activity affects the timings. The script creates a new database named `seg2102_bench_<timestamp>` and does not modify any existing database. Progress is printed in the terminal after each configuration, and the script ends with the message `Finished. Dedicated database retained: <database name>`.
+
+## Outputs
+
+All outputs are saved in the `results/` folder:
+
+| File | Contents |
+|---|---|
+| `raw.csv` | Every individual query timing |
+| `summary.csv` | Weighted latency, p95 latency, throughput (QPS), alternative-workload latency, insert time and index size for each size and configuration |
+| `execution_stats.csv` | Documents examined, index keys examined and documents returned, from MongoDB `explain` |
+| `selection.json` | Indexes chosen by the proposed method (configuration D) at each size, and every candidate tested |
+| `environment.json` | Operating system, Python version, MongoDB version and database name |
+| `*.png` | Charts of latency, QPS, insert time, index size and alternative-workload latency against collection size, plus per-query latency at the largest size |
+
+## Screenshots
+
+### 1. MongoDB server running
+
+![MongoDB server running](screenshots/mongodb.png)
+
+### 2. Running the benchmark
+
+![Benchmark command and terminal output](screenshots/run.png)
+
+### 3. Completed run
+
+![Finished message in the terminal](screenshots/finished.png)
+
+### 4. Output files
+
+![Files in the results folder](screenshots/results-folder.png)
+
+### 5. Sample chart
+
+![Weighted latency chart](screenshots/latency_ms.png)
