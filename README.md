@@ -2,18 +2,59 @@
 
 A Group project dedicating to research and test whether a smarter indexing strategy can give MongoDB faster query processing time. It also checks that the strategy doesn't waste storage or slow down inserts.
 
-Main Problem:
-Indexes speed up searches, but every index takes up storage and slows down inserts, due to it has to be updated each time. Too few indexes means slow queries, and too many means wasted resources. So the real question is how to pick the right ones for a given workload
+1. Background
 
-Code Explanation:
-benchmark.py generates fake e-commerce orders with fields like customer, category, date, region, status and price. It loads them into a local MongoDB and runs 6 typical queries, weighted by how often each one would happen. It always repeat this under 4 index setups:
+Indexes speed up reads, but every index takes disk space and slows down writes, because MongoDB has to update each index on every insert, making it slower too. Indexing every field therefore is not always a solution. A workload-aware strategy chooses indexes based on which queries actually run and how often, and stops adding indexes once the extra benefit no longer justifies the cost
+("workload" means "the searches peoples do")
+ 
+3. What the program does in order:
 
-- No extra indexes (this is the baseline, which scans everything)
-- One index per queried field
-- Compound indexes that cover two fields together
-- The proposed method, which is a greedy algorithm adds whichever index cuts the weighted query time the most. it will stop as soon as it reaches 3 indexes, when the gain drops below 2%, or when an index costs too much storage or insert time.
+   - Measure query latency and throughput with no secondary as our baseline.
+   - Compare a naive single-filed indexing approach against hand-designed compound indexes
+   - Implement a greedy, workload-aware index selection method with storage and write-cost limits.
+   - Evaluate how each configuration scales from small to large collections.
+   - Check how sensitive each configuration is to change in query mixes.
+  
+4. Tools we use:
 
-What gets measured:
+   - MongoDB community server running locally on one of the group member's laptop (default address, mongodb://localhost:27017)
+   - Python 3.10 on vscode IDE
+   - Python packages: pymongo, pandas, matplotlib
+
+5. Data explanation
+   Every data we use here are not real(synthetic) and was generated with a fixed random seed (42), so every run produces the same documents. Each document in the **orders** has these variables:
+   
+Colons can be used to align columns.
+
+| Variables     | Type          | Values  |
+| ------------- |:-------------:| -----:|
+| _id           | int           | Sequential order number |
+| customer_id   | int           |   0 to 4999 |
+| category      | string        |    Electronics, Fashion, Home, Sports, Books |
+| region        | string        | Selangor, Johor, Penang |
+| order_status  | string        |   Delivered, Pending, Cancelled |
+| order_date    | date          |    	A day in 2026 |
+| quantity      | int           | 1 to 5 |
+| unit_cents    | int           |   	500 to 50000 (price in cents) |
+| total_cents   | int           |    quantity * unit_cents |
+
+The collection has a JSON schema validator that requires customer_id, category, order_date and total_cents, checks their types and reject negative totals. Documents are inserted in batches of 5000.
+
+5. The queries
+   Workload
+
+   Six query types are used. Each has a weight for how often it occurs in the primary workload, and a second weight for an alternative workload used in the sensitivity check.
+
+|   #   | query                        | Primary weight          | Alternative weight  |
+| ----- | ------------- |:-------------:| -----:|
+|  q1   | Orders of one customer (customer_id = x)       | int           | Sequential order number |
+|  q2   | Orders in one category  | int           |   0 to 4999 |
+|  q3   | One category within a 30-day date range      | string        |    Electronics, Fashion, Home, Sports, Books |
+|  q4   | Region + order status       | string        | Selangor, Johor, Penang |
+|  q5   | Order total within a 5,000-cent band  | string        |   Delivered, Pending, Cancelled |
+|  q6   |100 most recent orders (sort by order_date descending, limit 100)    | date          |    	A day in 2026 |
+  
+   
 Query latency, throughput, insert time per document, index size and how these change as the data grows.
 
 Tools used:
