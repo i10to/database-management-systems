@@ -30,23 +30,20 @@ import pandas as pd
 from pymongo import MongoClient
 
 
-# =============================================================================
-# 1. COMMAND-LINE OPTIONS
-# =============================================================================
+# 1st section. COMMAND-LINE OPTIONS
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--sizes', nargs='+', type=int, default=[10000, 50000, 100000, 500000])  # collection sizes to test
-parser.add_argument('--repeats', type=int, default=30)    # how many times each query is run per configuration
-parser.add_argument('--out', default='results')           # output folder
+parser.add_argument('--sizes', nargs='+', type=int, default=[10000, 50000, 100000, 500000])
+parser.add_argument('--repeats', type=int, default=30)
+parser.add_argument('--out', default='results')
 args = parser.parse_args()
 
 OUT = Path(args.out)
 OUT.mkdir(parents=True, exist_ok=True)
 
 
-# =============================================================================
-# 2. CONNECT TO MONGODB
-# =============================================================================
+
+# 2nd section. CONNECT TO MONGODB
 
 # The connection string comes from the MONGO_URI environment variable if set,
 # so passwords never have to be written in the code.
@@ -58,9 +55,8 @@ db = client['seg2102_bench_' + datetime.now().strftime('%Y%m%d_%H%M%S_%f')]
 c = db.orders  # the collection used for all tests
 
 
-# =============================================================================
-# 3. DATA SETTINGS
-# =============================================================================
+
+# 3rd section. DATA SETTINGS
 
 base = datetime(2026, 1, 1)  # all order dates fall in 2026
 cats = ['Electronics', 'Fashion', 'Home', 'Sports', 'Books']
@@ -68,18 +64,15 @@ regions = ['Selangor', 'Johor', 'Penang']
 statuses = ['Delivered', 'Pending', 'Cancelled']
 
 
-# =============================================================================
-# 4. WORKLOAD WEIGHTS (how often each query Q1..Q6 happens)
-# =============================================================================
+# 4th section. WORKLOAD WEIGHTS (how often each query Q1..Q6 happens)
 
 #          Q1   Q2   Q3   Q4   Q5   Q6
 weights = [.30, .25, .20, .10, .10, .05]  # primary workload
 alt     = [.10, .10, .10, .25, .25, .20]  # alternative workload (sensitivity check)
 
 
-# =============================================================================
-# 5. INDEX LISTS
-# =============================================================================
+
+# 5th section. INDEX LISTS
 
 # Candidate indexes. Configuration D chooses from these; C uses some of them.
 # Python counts list positions from 0.
@@ -103,9 +96,8 @@ singles = [
 ]
 
 
-# =============================================================================
-# 6. DATA GENERATION AND LOADING
-# =============================================================================
+
+# 6th section. DATA GENERATION AND LOADING
 
 def docs(n, seed, offset=0):
     """Yield n fake orders. The same seed always gives the same orders."""
@@ -162,12 +154,8 @@ def configure(spec):
     for idx in spec:
         c.create_index(idx)
 
-
-# =============================================================================
-# 7. THE SIX QUERIES (Q1..Q6)
-# =============================================================================
-
-def workload(seed, count):
+# 7th section. THE SIX QUERIES (Q1..Q6)
+def workload(seed,count):
     """
     Return `count` rounds of the six queries, each with random values.
     Each query is a pair: (filter, sort). An empty sort [] means no sorting.
@@ -214,10 +202,7 @@ def cursor(q):
         return cur.limit(100)
     return cur
 
-
-# =============================================================================
-# 8. MEASUREMENTS
-# =============================================================================
+# 8th section. MEASUREMENTS
 
 def measure(q):
     """Run one query and return (time in ms, number of documents returned)."""
@@ -275,9 +260,7 @@ def weighted(rows, w):
     return sum(terms)
 
 
-# =============================================================================
-# 9. PROPOSED METHOD D: GREEDY WORKLOAD-AWARE INDEX SELECTION
-# =============================================================================
+# 9th section. PROPOSED METHOD D: GREEDY WORKLOAD-AWARE INDEX SELECTION
 
 def select(n):
     """
@@ -334,9 +317,7 @@ def select(n):
     return [indexes[i] for i in chosen], log
 
 
-# =============================================================================
-# 10. MAIN EXPERIMENT
-# =============================================================================
+# 10th section. MAIN EXPERIMENT
 
 raw = []         # every single query timing        -> raw.csv
 summaries = []   # one row per size and configuration -> summary.csv
@@ -411,9 +392,8 @@ for n in args.sizes:
     (OUT / 'selection.json').write_text(json.dumps(selections, indent=2))
 
 
-# =============================================================================
-# 11. ENVIRONMENT INFO AND CHARTS
-# =============================================================================
+
+# 11th section. ENVIRONMENT INFO AND CHARTS
 
 environment = {
     'platform': platform.platform(),
@@ -441,3 +421,9 @@ plt.savefig(OUT / 'query_types.png', dpi=200)
 plt.close()
 
 print('Finished. Dedicated database retained:', db.name)
+
+#demo run command
+# python benchmark.py --sizes 10000 --repeats 3 --out demo_run
+
+#actual run test
+# python benchmark.py --sizes 10000 50000 100000 500000 --repeats 30 --out results

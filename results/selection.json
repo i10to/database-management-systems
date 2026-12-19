@@ -1,0 +1,602 @@
+[
+  {
+    "size": 10000,
+    "selected": [
+      [
+        [
+          "customer_id",
+          1
+        ]
+      ],
+      [
+        [
+          "category",
+          1
+        ],
+        [
+          "order_date",
+          -1
+        ]
+      ],
+      [
+        [
+          "region",
+          1
+        ],
+        [
+          "order_status",
+          1
+        ]
+      ]
+    ],
+    "tuning": [
+      {
+        "step": 0,
+        "candidate": 0,
+        "latency_ms": 6.327338999835774,
+        "index_mb": 0.296875,
+        "insert_ms": 0.011866999993799254,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 1,
+        "latency_ms": 6.339757999785434,
+        "index_mb": 0.28125,
+        "insert_ms": 0.01290339999832213,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 2,
+        "latency_ms": 6.65120200016645,
+        "index_mb": 0.34375,
+        "insert_ms": 0.012717400000838097,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 3,
+        "latency_ms": 7.932976750062153,
+        "index_mb": 0.28125,
+        "insert_ms": 0.014298200003395323,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 4,
+        "latency_ms": 8.1147827499899,
+        "index_mb": 0.3203125,
+        "insert_ms": 0.015825000002223533,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 5,
+        "latency_ms": 7.995264249784668,
+        "index_mb": 0.33984375,
+        "insert_ms": 0.01622479999787174,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 1,
+        "latency_ms": 6.232870249932603,
+        "index_mb": 0.36328125,
+        "insert_ms": 0.018191399998613633,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 2,
+        "latency_ms": 5.3096952497890015,
+        "index_mb": 0.42578125,
+        "insert_ms": 0.016144000001077075,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 3,
+        "latency_ms": 6.257062750091791,
+        "index_mb": 0.36328125,
+        "insert_ms": 0.015468199999304488,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 4,
+        "latency_ms": 5.521495499933735,
+        "index_mb": 0.40234375,
+        "insert_ms": 0.016871600004378706,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 5,
+        "latency_ms": 5.7362999997712905,
+        "index_mb": 0.421875,
+        "insert_ms": 0.013455599997541867,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 1,
+        "latency_ms": 4.799809750147688,
+        "index_mb": 0.4921875,
+        "insert_ms": 0.017373400005453732,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 3,
+        "latency_ms": 4.146664000154487,
+        "index_mb": 0.4921875,
+        "insert_ms": 0.01832540000032168,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 4,
+        "latency_ms": 4.7216650001610105,
+        "index_mb": 0.53125,
+        "insert_ms": 0.01727460000256542,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 5,
+        "latency_ms": 4.786023250253493,
+        "index_mb": 0.55078125,
+        "insert_ms": 0.020857399998931214,
+        "feasible": true
+      }
+    ]
+  },
+  {
+    "size": 50000,
+    "selected": [
+      [
+        [
+          "category",
+          1
+        ],
+        [
+          "order_date",
+          -1
+        ]
+      ],
+      [
+        [
+          "customer_id",
+          1
+        ]
+      ],
+      [
+        [
+          "total_cents",
+          1
+        ]
+      ]
+    ],
+    "tuning": [
+      {
+        "step": 0,
+        "candidate": 0,
+        "latency_ms": 26.695132250160896,
+        "index_mb": 0.99609375,
+        "insert_ms": 0.016312799998559058,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 1,
+        "latency_ms": 29.291412749762458,
+        "index_mb": 0.96875,
+        "insert_ms": 0.014126599999144673,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 2,
+        "latency_ms": 26.22479349985042,
+        "index_mb": 1.26953125,
+        "insert_ms": 0.014561000003595836,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 3,
+        "latency_ms": 29.920819749995644,
+        "index_mb": 0.9765625,
+        "insert_ms": 0.012751599999319296,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 4,
+        "latency_ms": 28.956301000143867,
+        "index_mb": 1.14453125,
+        "insert_ms": 0.012749800000165123,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 5,
+        "latency_ms": 26.466022250106107,
+        "index_mb": 1.2421875,
+        "insert_ms": 0.01249880000250414,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 0,
+        "latency_ms": 19.22638025006563,
+        "index_mb": 1.5625,
+        "insert_ms": 0.015407999999297317,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 1,
+        "latency_ms": 24.019908000054784,
+        "index_mb": 1.53515625,
+        "insert_ms": 0.015055199997732416,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 3,
+        "latency_ms": 23.336782000242238,
+        "index_mb": 1.54296875,
+        "insert_ms": 0.014884000003803521,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 4,
+        "latency_ms": 24.061713250002867,
+        "index_mb": 1.7109375,
+        "insert_ms": 0.015838799998164177,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 5,
+        "latency_ms": 24.68926725010533,
+        "index_mb": 1.80859375,
+        "insert_ms": 0.016666600000462495,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 1,
+        "latency_ms": 17.43912350007122,
+        "index_mb": 1.828125,
+        "insert_ms": 0.016842800003360026,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 3,
+        "latency_ms": 16.62506974976168,
+        "index_mb": 1.8359375,
+        "insert_ms": 0.018981200002599508,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 4,
+        "latency_ms": 16.051813249850966,
+        "index_mb": 1.82421875,
+        "insert_ms": 0.01826180000352906,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 5,
+        "latency_ms": 16.981501499931255,
+        "index_mb": 2.1015625,
+        "insert_ms": 0.01755379999667639,
+        "feasible": true
+      }
+    ]
+  },
+  {
+    "size": 100000,
+    "selected": [
+      [
+        [
+          "customer_id",
+          1
+        ]
+      ],
+      [
+        [
+          "category",
+          1
+        ],
+        [
+          "order_date",
+          -1
+        ]
+      ],
+      [
+        [
+          "total_cents",
+          1
+        ]
+      ]
+    ],
+    "tuning": [
+      {
+        "step": 0,
+        "candidate": 0,
+        "latency_ms": 48.322895249739304,
+        "index_mb": 1.62109375,
+        "insert_ms": 0.012239600000611972,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 1,
+        "latency_ms": 53.60194949989818,
+        "index_mb": 1.578125,
+        "insert_ms": 0.01154839999799151,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 2,
+        "latency_ms": 50.14738975014552,
+        "index_mb": 2.16015625,
+        "insert_ms": 0.011950399995839689,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 3,
+        "latency_ms": 58.24433974989006,
+        "index_mb": 1.59765625,
+        "insert_ms": 0.011368200001015794,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 4,
+        "latency_ms": 57.408375000113665,
+        "index_mb": 1.87890625,
+        "insert_ms": 0.012776600000506733,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 5,
+        "latency_ms": 52.81729349999296,
+        "index_mb": 2.08984375,
+        "insert_ms": 0.013332399998034816,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 1,
+        "latency_ms": 39.868486999812376,
+        "index_mb": 2.13671875,
+        "insert_ms": 0.014263800003391225,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 2,
+        "latency_ms": 35.90062850005779,
+        "index_mb": 2.71875,
+        "insert_ms": 0.014961199995013885,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 3,
+        "latency_ms": 43.92399500007741,
+        "index_mb": 2.15625,
+        "insert_ms": 0.014428800001041964,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 4,
+        "latency_ms": 43.0152370000269,
+        "index_mb": 2.4375,
+        "insert_ms": 0.014814399997703731,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 5,
+        "latency_ms": 38.44783224982166,
+        "index_mb": 2.6484375,
+        "insert_ms": 0.014794599999731872,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 1,
+        "latency_ms": 33.98402850005368,
+        "index_mb": 3.234375,
+        "insert_ms": 0.016954400001850445,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 3,
+        "latency_ms": 32.64196850008375,
+        "index_mb": 3.25390625,
+        "insert_ms": 0.01743279999936931,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 4,
+        "latency_ms": 31.481356500144102,
+        "index_mb": 3.53515625,
+        "insert_ms": 0.01754159999836702,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 5,
+        "latency_ms": 33.33705899966844,
+        "index_mb": 3.74609375,
+        "insert_ms": 0.017897799996717367,
+        "feasible": true
+      }
+    ]
+  },
+  {
+    "size": 500000,
+    "selected": [
+      [
+        [
+          "customer_id",
+          1
+        ]
+      ],
+      [
+        [
+          "category",
+          1
+        ],
+        [
+          "order_date",
+          -1
+        ]
+      ],
+      [
+        [
+          "total_cents",
+          1
+        ]
+      ]
+    ],
+    "tuning": [
+      {
+        "step": 0,
+        "candidate": 0,
+        "latency_ms": 238.69218500002717,
+        "index_mb": 8.59375,
+        "insert_ms": 0.012020200003462378,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 1,
+        "latency_ms": 260.8300800000052,
+        "index_mb": 8.0703125,
+        "insert_ms": 0.012256200003321283,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 2,
+        "latency_ms": 251.6263197500939,
+        "index_mb": 11.0390625,
+        "insert_ms": 0.012708599999314174,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 3,
+        "latency_ms": 282.8307075002067,
+        "index_mb": 8.28125,
+        "insert_ms": 0.011986400000751019,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 4,
+        "latency_ms": 280.0824670001475,
+        "index_mb": 9.10546875,
+        "insert_ms": 0.013129200000548735,
+        "feasible": true
+      },
+      {
+        "step": 0,
+        "candidate": 5,
+        "latency_ms": 255.3979369999979,
+        "index_mb": 10.40234375,
+        "insert_ms": 0.012406799993186723,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 1,
+        "latency_ms": 200.38937749975958,
+        "index_mb": 11.0859375,
+        "insert_ms": 0.01456039999902714,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 2,
+        "latency_ms": 184.9500654998701,
+        "index_mb": 13.890625,
+        "insert_ms": 0.015454000000318047,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 3,
+        "latency_ms": 218.30560674987282,
+        "index_mb": 11.21484375,
+        "insert_ms": 0.01528899999539135,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 4,
+        "latency_ms": 214.3911952502276,
+        "index_mb": 12.0390625,
+        "insert_ms": 0.01589619999867864,
+        "feasible": true
+      },
+      {
+        "step": 1,
+        "candidate": 5,
+        "latency_ms": 192.29064249993826,
+        "index_mb": 13.3359375,
+        "insert_ms": 0.015518000000156462,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 1,
+        "latency_ms": 169.5646822499839,
+        "index_mb": 16.3828125,
+        "insert_ms": 0.018195199998444878,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 3,
+        "latency_ms": 168.5796735000622,
+        "index_mb": 16.59375,
+        "insert_ms": 0.017771799997717608,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 4,
+        "latency_ms": 164.91894824972405,
+        "index_mb": 17.3359375,
+        "insert_ms": 0.01897060000192141,
+        "feasible": true
+      },
+      {
+        "step": 2,
+        "candidate": 5,
+        "latency_ms": 174.11912525002663,
+        "index_mb": 18.71484375,
+        "insert_ms": 0.018505599997297395,
+        "feasible": true
+      }
+    ]
+  }
+]

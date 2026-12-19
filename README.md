@@ -2,10 +2,14 @@
 
 This script compares four MongoDB indexing configurations on query latency, throughput, insert cost and index storage, using synthetic e-commerce order data.
 
+## Video walkthrough
+
+The explanatory video (code walkthrough and demo run) is here: [Google Drive recording](https://drive.google.com/drive/folders/1ICKGlQLblwCbIRguGQvrb2jriphifo-0?usp=sharing)
+
 ## Requirements
 
-- MongoDB Community Server running locally (default address `mongodb://localhost:27017`)
-- Python 3.10 or later
+- MongoDB Community Server running locally (default address `mongodb://localhost:27017`, tested with 9.0.9)
+- Python 3.10 or later (tested with 3.14.2)
 - Python packages listed in `requirements.txt`: `pymongo`, `pandas`, `matplotlib`
 
 ## Installation
@@ -13,8 +17,8 @@ This script compares four MongoDB indexing configurations on query latency, thro
 1. Clone the repository and move into the folder:
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/i10to/database-management-systems.git
+cd database-management-systems
 ```
 
 2. Install the Python packages:
@@ -42,17 +46,29 @@ Run the full experiment with the following command:
 python benchmark.py --sizes 10000 50000 100000 500000 --repeats 30 --out results
 ```
 
+These are also the default values, so `python benchmark.py` alone runs the same experiment.
+
 | Option | Meaning |
 |---|---|
 | `--sizes` | Collection sizes (number of documents) to test |
 | `--repeats` | Number of times each query type is timed per configuration |
 | `--out` | Folder where the outputs are saved (created if it does not exist) |
 
-The full run takes around 25 minutes. Other applications should be closed while it runs, because background activity affects the timings. The script creates a new database named `seg2102_bench_<timestamp>` and does not modify any existing database. Progress is printed in the terminal after each configuration, and the script ends with the message `Finished. Dedicated database retained: <database name>`.
+A short test run, as shown in the video:
+
+```bash
+python benchmark.py --sizes 10000 --repeats 3 --out demo_run
+```
+
+Other applications should be closed while the full run is going, because background activity affects the timings. The script creates a new database named `seg2102_bench_<timestamp>` and does not modify any existing database. Progress is printed in the terminal after each configuration, and the script ends with the message `Finished. Dedicated database retained: <database name>`.
+
+## Test environment
+
+Windows 10 (build 19045), Intel Core i7-12650H (10 cores / 16 threads), 16 GB DDR4-3200, Kingston 512 GB NVMe SSD, MongoDB 9.0.9, Python 3.14.2.
 
 ## Outputs
 
-All outputs are saved in the `results/` folder:
+The results reported in our paper are in the `results/` folder:
 
 | File | Contents |
 |---|---|
@@ -65,22 +81,14 @@ All outputs are saved in the `results/` folder:
 
 ## Screenshots
 
-### 1. MongoDB server running
+### 1. Full benchmark run in the terminal
 
-![MongoDB server running](screenshots/mongodb.png)
+![Benchmark run in the terminal](screenshot_run_proof/run_proof.png)
 
-### 2. Running the benchmark
+### 2. Benchmark database in MongoDB
 
-![Benchmark command and terminal output](screenshots/run.png)
+![Benchmark database in MongoDB](screenshot_run_proof/database_on_mongodb.png)
 
-### 3. Completed run
+### 3. Weighted latency chart
 
-![Finished message in the terminal](screenshots/finished.png)
-
-### 4. Output files
-
-![Files in the results folder](screenshots/results-folder.png)
-
-### 5. Sample chart
-
-![Weighted latency chart](screenshots/latency_ms.png)
+![Weighted latency chart](results/latency_ms.png)
