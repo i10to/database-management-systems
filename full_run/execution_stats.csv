@@ -69,8 +69,8 @@ size,method,query,docs_examined,keys_examined,returned
 100000,D_proposed,2,19992,19992,19992
 100000,D_proposed,3,1595,1595,1595
 100000,D_proposed,4,100000,0,11142
-100000,D_proposed,5,4366,4366,4366
-100000,D_proposed,6,100000,0,100
+100000,D_proposed,5,100000,0,4366
+100000,D_proposed,6,100,100,100
 500000,A_baseline,1,500000,0,111
 500000,A_baseline,2,500000,0,99944
 500000,A_baseline,3,500000,0,8084
@@ -93,5 +93,5 @@ size,method,query,docs_examined,keys_examined,returned
 500000,D_proposed,2,99944,99944,99944
 500000,D_proposed,3,8084,8084,8084
 500000,D_proposed,4,500000,0,55403
-500000,D_proposed,5,22052,22052,22052
+500000,D_proposed,5,500000,0,22052
 500000,D_proposed,6,500000,0,100

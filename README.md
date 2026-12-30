@@ -1,6 +1,6 @@
 # MongoDB Workload-Aware Indexing Benchmark
 
-This script compares four MongoDB indexing configurations on query latency, throughput, insert cost and index storage, using synthetic e-commerce order data.
+This notebook compares four MongoDB indexing configurations on query latency, throughput, insert cost and index storage, using synthetic e-commerce order data.
 
 ## Video walkthrough
 
@@ -9,8 +9,8 @@ The explanatory video (code walkthrough and demo run) is here: [Google Drive rec
 ## Requirements
 
 - MongoDB Community Server running locally (default address `mongodb://localhost:27017`, tested with 9.0.9)
-- Python 3.10 or later (tested with 3.14.2)
-- Python packages listed in `requirements.txt`: `pymongo`, `pandas`, `matplotlib`
+- Python 3.10 or later (tested with 3.12.10)
+- Python packages listed in `requirements.txt`: `pymongo`, `pandas`, `matplotlib`, `notebook`
 
 ## Installation
 
@@ -27,9 +27,9 @@ cd database-management-systems
 python -m pip install -r requirements.txt
 ```
 
-3. Start the MongoDB server. The script checks the connection first and stops with an error if MongoDB cannot be reached within 5 seconds.
+3. Start the MongoDB server. The notebook checks the connection in section 3 and stops with an error if MongoDB cannot be reached within 5 seconds.
 
-If your MongoDB instance needs a username and password, set the `MONGO_URI` environment variable instead of editing the code:
+If your MongoDB instance needs a username and password, set the `MONGO_URI` environment variable before opening the notebook, instead of editing the code:
 
 ```bash
 # Windows PowerShell
@@ -40,35 +40,34 @@ export MONGO_URI="mongodb://user:password@localhost:27017"
 
 ## How to run
 
-Run the full experiment with the following command:
+All the code is in `benchmark.ipynb`. Open it from the project folder:
 
 ```bash
-python benchmark.py --sizes 10000 50000 100000 500000 --repeats 30 --out results
+python -m notebook
 ```
 
-These are also the default values, so `python benchmark.py` alone runs the same experiment.
+1. In the browser page that opens, click `benchmark.ipynb`.
+2. Choose **Run > Run All Cells**.
 
-| Option | Meaning |
-|---|---|
-| `--sizes` | Collection sizes (number of documents) to test |
-| `--repeats` | Number of times each query type is timed per configuration |
-| `--out` | Folder where the outputs are saved (created if it does not exist) |
+The settings are in section 2 of the notebook. It is saved with the full experiment selected:
 
-A short test run, as shown in the video:
+| Setting | Meaning | Full run | Demo run |
+|---|---|---|---|
+| `SIZES` | Collection sizes (number of documents) to test | `[10000, 50000, 100000, 500000]` | `[10000]` |
+| `REPEATS` | Number of times each query type is timed per configuration | `30` | `3` |
+| `OUT_FOLDER` | Folder where the outputs are saved (created if it does not exist) | `'full_run'` | `'demo_run'` |
 
-```bash
-python benchmark.py --sizes 10000 --repeats 3 --out demo_run
-```
+The full run took about 22 minutes on our computer. For the short demo run, change these three values to the ones in the last column before running the cells.
 
-Other applications should be closed while the full run is going, because background activity affects the timings. The script creates a new database named `seg2102_bench_<timestamp>` and does not modify any existing database. Progress is printed in the terminal after each configuration, and the script ends with the message `Finished. Dedicated database retained: <database name>`.
+Other applications should be closed while the full run is going, because background activity affects the timings. The notebook creates a new database named `seg2102_bench_<timestamp>` and does not modify any existing database. Progress is printed under section 9 after each configuration, and the notebook ends with the message `Finished. Dedicated database retained: <database name>`.
 
 ## Test environment
 
-Windows 10 (build 19045), Intel Core i7-12650H (10 cores / 16 threads), 16 GB DDR4-3200, Kingston 512 GB NVMe SSD, MongoDB 9.0.9, Python 3.14.2.
+Windows 10 (build 19045), Intel Core i7-12650H (10 cores / 16 threads), 16 GB DDR4-3200, Kingston 512 GB NVMe SSD, MongoDB 9.0.9, Python 3.12.10.
 
 ## Outputs
 
-The results reported in our paper are in the `results/` folder:
+The outputs of the full run are in `full_run/`, and the outputs of the demo run are in `demo_run/`. Both folders contain the same files:
 
 | File | Contents |
 |---|---|
@@ -81,14 +80,10 @@ The results reported in our paper are in the `results/` folder:
 
 ## Screenshots
 
-### 1. Full benchmark run in the terminal
+### 1. Full benchmark run in the notebook
 
-![Benchmark run in the terminal](screenshot_run_proof/run_proof.png)
+![Full benchmark run in the notebook](full_run_proof.png)
 
-### 2. Benchmark database in MongoDB
+### 2. Weighted latency chart
 
-![Benchmark database in MongoDB](screenshot_run_proof/database_on_mongodb.png)
-
-### 3. Weighted latency chart
-
-![Weighted latency chart](results/latency_ms.png)
+![Weighted latency chart](full_run/latency_ms.png)
